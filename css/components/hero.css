@@ -1,0 +1,137 @@
+.hero {
+  position: relative;
+  display: grid;
+  align-items: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding-block:
+    calc(var(--header-offset) + 1.5rem)
+    clamp(3.5rem, 8vw, 6rem);
+  overflow: hidden;
+  isolation: isolate;
+  background-color: var(--color-bg);
+}
+
+.hero__background {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  filter: saturate(0.85) brightness(0.76) contrast(1.04);
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    linear-gradient(
+      90deg,
+      rgb(var(--rgb-bg) / 97%) 0%,
+      rgb(var(--rgb-bg) / 90%) 30%,
+      rgb(var(--rgb-bg) / 50%) 67%,
+      rgb(var(--rgb-bg) / 74%) 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgb(var(--rgb-bg) / 70%) 0%,
+      rgb(var(--rgb-bg) / 6%) 30%,
+      rgb(var(--rgb-bg) / 88%) 100%
+    );
+  pointer-events: none;
+}
+
+.hero__inner {
+  position: relative;
+  z-index: 2;
+}
+
+.hero__content {
+  max-width: 46rem;
+}
+
+.hero__eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  color: var(--color-gold);
+  font-size: var(--font-size-eyebrow);
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+}
+
+.hero__eyebrow::before {
+  content: "";
+  width: 2.4rem;
+  height: 1px;
+  background-color: currentColor;
+  opacity: 0.75;
+}
+
+.hero__title {
+  margin-top: 1rem;
+  color: var(--color-text);
+  font-family: var(--font-family-display);
+  font-size: var(--font-size-hero);
+  font-weight: 700;
+  letter-spacing: 0.015em;
+  line-height: 0.95;
+  text-transform: uppercase;
+  text-shadow: var(--shadow-hero-text);
+}
+
+.hero__title-number {
+  color: var(--color-gold-bright);
+}
+
+.hero__lead {
+  max-width: 38rem;
+  margin-top: 1.5rem;
+  color: var(--color-silver);
+  font-size: var(--font-size-lead);
+  line-height: 1.7;
+  text-wrap: pretty;
+  text-shadow: 0 2px 14px rgb(0 0 0 / 50%);
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+  margin-top: 2rem;
+}
+
+.hero__status {
+  min-height: 1.5rem;
+  max-width: 36rem;
+  margin-top: 1rem;
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+@media (max-width: 36rem) {
+  .hero {
+    padding-block:
+      calc(var(--header-offset) + 1rem)
+      3rem;
+  }
+
+  .hero__lead {
+    margin-top: 1.25rem;
+  }
+
+  .hero__actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hero__actions .button {
+    width: 100%;
+  }
+}

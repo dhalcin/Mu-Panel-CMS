@@ -1,0 +1,57 @@
+.icon {
+  display: inline-block;
+  flex: 0 0 auto;
+  inline-size: 1.2em;
+  block-size: 1.2em;
+  background-color: currentColor;
+  -webkit-mask: var(--icon-source) center / contain no-repeat;
+  mask: var(--icon-source) center / contain no-repeat;
+}
+
+.icon--download {
+  --icon-source: url("../../assets/icons/download.svg");
+}
+
+.icon--user-plus {
+  --icon-source: url("../../assets/icons/user-plus.svg");
+}
+
+.icon--menu {
+  --icon-source: url("../../assets/icons/menu.svg");
+}
+
+.icon--close {
+  --icon-source: url("../../assets/icons/close.svg");
+}
+
+.icon--trophy {
+  --icon-source: url("../../assets/icons/trophy.svg");
+}
+
+.icon--swords {
+  --icon-source: url("../../assets/icons/swords.svg");
+}
+
+.icon--arrow-right {
+  --icon-source: url("../../assets/icons/arrow-right.svg");
+}
+
+.icon--external-link {
+  --icon-source: url("../../assets/icons/external-link.svg");
+}
+
+.icon--discord {
+  --icon-source: url("../../assets/icons/social/discord.svg");
+}
+
+.icon--facebook {
+  --icon-source: url("../../assets/icons/social/facebook.svg");
+}
+
+.icon--instagram {
+  --icon-source: url("../../assets/icons/social/instagram.svg");
+}
+
+.icon--youtube {
+  --icon-source: url("../../assets/icons/social/youtube.svg");
+}
