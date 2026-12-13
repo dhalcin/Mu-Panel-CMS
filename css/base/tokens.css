@@ -1,0 +1,44 @@
+:root {
+  color-scheme: dark;
+
+  --font-family-display: "Cinzel", Georgia, "Times New Roman", serif;
+  --font-family-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --rgb-bg: 7 9 13;
+  --rgb-gold: 216 185 120;
+
+  --color-bg: rgb(var(--rgb-bg));
+  --color-surface: #10141c;
+  --color-surface-raised: #171c26;
+  --color-text: #f1ede4;
+  --color-text-muted: #a9afb9;
+  --color-silver: #c4c9d3;
+  --color-gold: rgb(var(--rgb-gold));
+  --color-gold-bright: #e4cd96;
+  --color-gold-deep: #8f6f3f;
+  --color-border: rgb(var(--rgb-gold) / 28%);
+  --color-border-subtle: rgb(255 255 255 / 10%);
+  --color-surface-glass: rgb(16 20 28 / 82%);
+  --color-focus: #f3d99c;
+  --color-error: #e57373;
+
+  --container-width: 75rem;
+  --gutter: clamp(1.25rem, 4vw, 2.5rem);
+  --header-offset: clamp(5.5rem, 9vw, 7rem);
+  --section-space: clamp(4.5rem, 9vw, 7.5rem);
+
+  --font-size-hero: clamp(2.35rem, 7.5vw, 6rem);
+  --font-size-section: clamp(1.85rem, 3.6vw, 2.75rem);
+  --font-size-lead: clamp(1.05rem, 1.4vw, 1.25rem);
+  --font-size-eyebrow: clamp(0.7rem, 1.1vw, 0.78rem);
+  --font-size-button: 0.82rem;
+
+  --radius-sm: 0.35rem;
+  --radius-md: 0.75rem;
+
+  --shadow-hero-text: 0 6px 32px rgb(0 0 0 / 55%);
+  --shadow-button: 0 14px 34px rgb(0 0 0 / 30%);
+  --shadow-panel: 0 24px 60px rgb(0 0 0 / 48%);
+  --transition-fast: 160ms ease;
+  --transition-base: 240ms ease;
+}
