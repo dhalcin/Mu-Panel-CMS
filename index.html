@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>MU Online 6 — Servidor privado</title>
+  <meta name="description" content="MU Online 6, servidor privado de MMORPG de fantasía medieval. Descarga el cliente, crea tu cuenta y reclama tu lugar en el ranking.">
+  <meta name="theme-color" content="#07090d">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:site_name" content="MU Online 6">
+  <meta property="og:title" content="MU Online 6 — Servidor privado">
+  <meta property="og:description" content="Revive la aventura clásica de MU Online. Elige tu clase, forja tu leyenda y reclama tu lugar entre los mejores.">
+  <meta property="og:image" content="assets/images/og-image.jpg">
+  <meta property="og:image:alt" content="Logotipo de MU Online 6 sobre un fondo de fantasía oscura">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/icons/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+
+  <link rel="preload" href="assets/fonts/cinzel-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/images/background.jpg" as="image" fetchpriority="high">
+
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="site-brand" href="#inicio">
+        <img src="assets/images/server-logo.png" alt="MU Online 6" width="449" height="206">
+      </a>
+
+      <button
+        class="site-header__toggle"
+        type="button"
+        data-nav-toggle
+        aria-expanded="false"
+        aria-controls="site-nav"
+        aria-label="Abrir menú de navegación"
+      >
+        <span class="icon icon--menu" aria-hidden="true"></span>
+        <span class="icon icon--close" aria-hidden="true"></span>
+      </button>
+
+      <nav class="site-nav" id="site-nav" aria-label="Navegación principal" data-open="false">
+        <ul class="site-nav__list">
+          <li><a class="site-nav__link" href="#inicio">Inicio</a></li>
+          <li><a class="site-nav__link" href="#ranking">Ranking</a></li>
+          <li><a class="site-nav__link" href="#personajes">Personajes</a></li>
+        </ul>
+
+        <button
+          class="button button--secondary button--compact site-nav__cta"
+          type="button"
+          data-pending-action="register"
+        >
+          <span class="icon icon--user-plus" aria-hidden="true"></span>
+          Crear cuenta
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <section class="hero" id="inicio" aria-labelledby="hero-title">
+      <img
+        class="hero__background"
+        src="assets/images/background.jpg"
+        alt=""
+        width="1192"
+        height="670"
+        loading="eager"
+        fetchpriority="high"
+        decoding="async"
+      >
+
+      <div class="container hero__inner">
+        <div class="hero__content">
+          <p class="hero__eyebrow">Servidor privado</p>
+
+          <h1 class="hero__title" id="hero-title">
+            MU Online <span class="hero__title-number">6</span>
+          </h1>
+
+          <p class="hero__lead">
+          Servidor privado de fantasía medieval clásica. Revive la progresión, los duelos y la competencia por el ranking.
+          </p>
+
+          <div class="hero__actions">
+            <button class="button button--primary" type="button" data-pending-action="download">
+              <span class="icon icon--download" aria-hidden="true"></span>
+              Descargar cliente
+            </button>
+            <button class="button button--secondary" type="button" data-pending-action="register">
+              <span class="icon icon--user-plus" aria-hidden="true"></span>
+              Crear cuenta
+            </button>
+          </div>
+
+          <p class="hero__status" id="hero-status" role="status" aria-live="polite" aria-atomic="true"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section ranking" id="ranking" aria-labelledby="ranking-title" data-ranking-endpoint="">
+      <img
+        class="ranking__background"
+        src="assets/images/ranking-background.jpg"
+        alt=""
+        width="1280"
+        height="1024"
+        loading="lazy"
+        decoding="async"
+      >
+
+      <div class="container ranking__inner">
+        <header class="section-header">
+          <p class="section-eyebrow">
+            <span class="icon icon--trophy" aria-hidden="true"></span>
+            Clasificación del reino
+          </p>
+          <h2 class="section-title" id="ranking-title">Ranking de jugadores</h2>
+          <p class="section-lead">
+            Consulta a los guerreros más destacados del servidor por nivel y cantidad de resets.
+          </p>
+        </header>
+
+        <div class="ranking__panel">
+          <div class="ranking__toolbar">
+            <div class="ranking__filters">
+              <div class="ranking__field">
+                <label class="ranking__label" for="ranking-search">Buscar personaje</label>
+                <input
+                  class="ranking__input"
+                  id="ranking-search"
+                  type="search"
+                  placeholder="Nombre del personaje..."
+                  autocomplete="off"
+                >
+              </div>
+
+              <div class="ranking__field">
+                <label class="ranking__label" for="ranking-class-filter">Filtrar por clase</label>
+                <select class="ranking__select" id="ranking-class-filter">
+                  <option value="all">Todas las clases</option>
+                  <option value="Dark Knight">Dark Knight</option>
+                  <option value="Dark Wizard">Dark Wizard</option>
+                  <option value="Elf">Elf</option>
+                  <option value="Magic Gladiator">Magic Gladiator</option>
+                  <option value="Dark Lord">Dark Lord</option>
+                </select>
+              </div>
+            </div>
+
+            <button class="button button--secondary button--compact" id="ranking-refresh" type="button">
+              Actualizar
+            </button>
+          </div>
+
+          <div class="ranking__table-wrap">
+            <table class="ranking__table">
+              <caption class="visually-hidden">Ranking de mejores jugadores de MU Online 6</caption>
+              <thead>
+                <tr>
+                  <th class="ranking__col-pos" scope="col">Posición</th>
+                  <th scope="col">Personaje</th>
+                  <th scope="col">Clase</th>
+                  <th class="ranking__col-num" scope="col">Nivel</th>
+                  <th class="ranking__col-num" scope="col">Resets</th>
+                </tr>
+              </thead>
+              <tbody id="ranking-body">
+                <tr>
+                  <td class="ranking__message-cell" colspan="5">Consultando clasificación del servidor...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="ranking__footer">
+            <p id="ranking-status" role="status" aria-live="polite">Preparando ranking...</p>
+            <p id="ranking-count"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section characters" id="personajes" aria-labelledby="characters-title">
+      <div class="container">
+        <header class="section-header">
+          <p class="section-eyebrow">
+            <span class="icon icon--swords" aria-hidden="true"></span>
+            Clases disponibles
+          </p>
+          <h2 class="section-title" id="characters-title">Personajes</h2>
+          <p class="section-lead">
+            Cada clase domina un estilo de combate distinto en el continente de MU. Elige la que mejor se adapte a tu camino.
+          </p>
+        </header>
+
+        <div class="characters__grid">
+          <article class="character-card">
+            <div class="character-card__media">
+              <img
+                class="character-card__image character-card__image--dark-knight"
+                src="assets/images/Dark_Knight.jpg"
+                alt="Retrato de la clase Dark Knight con armadura carmesí y espada flamígera"
+                width="1024"
+                height="1024"
+                loading="lazy"
+                decoding="async"
+              >
+            </div>
+            <div class="character-card__body">
+              <p class="character-card__role">Combate cuerpo a cuerpo</p>
+              <h3 class="character-card__title">Dark Knight</h3>
+              <p class="character-card__description">
+                Guerrero de primera línea con enorme resistencia física y maestría en espadas, ideal para abrir paso en la batalla.
+              </p>
+            </div>
+          </article>
+
+          <article class="character-card">
+            <div class="character-card__media">
+              <img
+                class="character-card__image character-card__image--dark-wizard"
+                src="assets/images/Dark_Wizard.jpg"
+                alt="Retrato de la clase Dark Wizard con túnica azul, báculo arcano y energía mágica"
+                width="970"
+                height="872"
+                loading="lazy"
+                decoding="async"
+              >
+            </div>
+            <div class="character-card__body">
+              <p class="character-card__role">Magia elemental</p>
+              <h3 class="character-card__title">Dark Wizard</h3>
+              <p class="character-card__description">
+                Hechicero experto en las artes arcanas, capaz de lanzar hechizos destructivos de área y controlar el combate a distancia.
+              </p>
+            </div>
+          </article>
+
+          <article class="character-card character-card--elf">
+            <div class="character-card__media">
+              <img
+                class="character-card__image character-card__image--elf"
+                src="assets/images/Elf.jpg"
+                alt="Retrato de la clase Elf con alas luminosas, armadura élfica verde y arco"
+                width="490"
+                height="551"
+                loading="lazy"
+                decoding="async"
+              >
+            </div>
+            <div class="character-card__body">
+              <p class="character-card__role">Arquera y soporte</p>
+              <h3 class="character-card__title">Elf</h3>
+              <p class="character-card__description">
+                Guardiana ágil de Noria que combina ataques precisos con arco, invocaciones y bendiciones para fortalecer a su grupo.
+              </p>
+            </div>
+          </article>
+
+          <article class="character-card">
+            <div class="character-card__media">
+              <img
+                class="character-card__image character-card__image--magic-gladiator"
+                src="assets/images/Magic_Gladiator.jpg"
+                alt="Retrato de la clase Magic Gladiator con armadura oscura ornamentada y gran espada mágica"
+                width="929"
+                height="997"
+                loading="lazy"
+                decoding="async"
+              >
+            </div>
+            <div class="character-card__body">
+              <p class="character-card__role">Híbrido físico y arcano</p>
+              <h3 class="character-card__title">Magic Gladiator</h3>
+              <p class="character-card__description">
+                Combatiente versátil que fusiona el poder de las espadas pesadas con hechizos ofensivos para dominar cualquier terreno.
+              </p>
+            </div>
+          </article>
+
+          <article class="character-card">
+            <div class="character-card__media">
+              <img
+                class="character-card__image character-card__image--dark-lord"
+                src="assets/images/Dark_lord.jpg"
+                alt="Retrato de la clase Dark Lord con armadura imperial oscura y capa"
+                width="590"
+                height="371"
+                loading="lazy"
+                decoding="async"
+              >
+            </div>
+            <div class="character-card__body">
+              <p class="character-card__role">Liderazgo y estrategia</p>
+              <h3 class="character-card__title">Dark Lord</h3>
+              <p class="character-card__description">
+                Comandante imperial diseñado para liderar clanes, invocar aliados en batalla y proyectar autoridad en los asedios.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="status-toast" id="status-toast" role="status" aria-live="polite" aria-atomic="true" hidden>
+    <p id="status-toast-message"></p>
+    <button
+      class="status-toast__close"
+      id="status-toast-close"
+      type="button"
+      aria-label="Cerrar notificación"
+    >
+      <span class="icon icon--close" aria-hidden="true"></span>
+    </button>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
