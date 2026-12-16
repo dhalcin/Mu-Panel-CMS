@@ -5,7 +5,7 @@ export const SERVER_CONFIG = {
     registerUrl: "",
   },
   ranking: {
-    endpoint: "",
+    endpoint: "http://IP:8000/top-characters",
     timeoutMs: 8000,
   },
   pendingMessages: {
