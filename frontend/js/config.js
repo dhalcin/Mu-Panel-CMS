@@ -1,7 +1,7 @@
 export const SERVER_CONFIG = {
   serverName: "MU Online 6",
   actions: {
-    downloadUrl: "",
+    downloadUrl: "http://IP:8000/download",
     registerUrl: "",
   },
   ranking: {
