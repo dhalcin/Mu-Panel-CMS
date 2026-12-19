@@ -5,10 +5,7 @@ from app.core.database import get_db
 from app.services import ranking_service
 from fastapi.middleware.cors import CORSMiddleware
 from app.services import ranking_service
-<<<<<<< HEAD
-=======
 from fastapi.responses import FileResponse
->>>>>>> 3eea4bb (feat: add download-client endpoint using FileResponse for client distribution)
 
 app = FastAPI()
 
