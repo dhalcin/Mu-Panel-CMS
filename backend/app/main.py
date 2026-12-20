@@ -6,6 +6,7 @@ from app.services import ranking_service
 from fastapi.middleware.cors import CORSMiddleware
 from app.services import ranking_service
 from fastapi.responses import FileResponse
+from app.api.v1.endpoints import accounts
 
 app = FastAPI()
 
@@ -23,7 +24,7 @@ async def root():
 
 @app.get("/download-client")
 async def download_client():
-    file_path = "path/downloads/Mu_Client.zip"
+    file_path = "/path/downloads/Mu_Client.zip"
 
     if not os.path.exists(file_path):
         return {"error": "The client file is not available yet."}
@@ -37,3 +38,5 @@ async def download_client():
 @app.get("/top-characters")
 async def get_top_characters(limit: int = 10, db: Session = Depends(get_db)):
     return ranking_service.get_ranking(db, limit)
+
+app.include_router(accounts.router, prefix="/api", tags=["accounts"])
