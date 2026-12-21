@@ -10,6 +10,7 @@ export const SERVER_CONFIG = {
   ranking: {
     endpoint: "http://10.60.88.207:8000/top-characters",
     timeoutMs: 8000,
+    pageSize: 10,
   },
   pendingMessages: {
     download: "La descarga del cliente se habilitará cuando se configure el enlace oficial.",
