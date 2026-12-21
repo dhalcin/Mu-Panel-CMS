@@ -7,6 +7,8 @@ load_dotenv()
 
 DATABASE_URL = os.getenv("DATABASE_URL")
 
+CORS_ORIGINS = os.getenv("CORS_ORIGINS", "http://localhost:5500").split(",")
+
 engine = create_engine(DATABASE_URL, pool_pre_ping=True) # connects to the database
 
 SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
