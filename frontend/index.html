@@ -55,14 +55,24 @@
           <li><a class="site-nav__link" href="#personajes">Personajes</a></li>
         </ul>
 
-        <button
-          class="button button--secondary button--compact site-nav__cta"
-          type="button"
-          data-pending-action="register"
-        >
-          <span class="icon icon--user-plus" aria-hidden="true"></span>
-          Crear cuenta
-        </button>
+        <div class="site-nav__actions">
+          <a
+            class="button button--secondary button--compact site-nav__cta"
+            href="login.html"
+          >
+            <span class="icon icon--log-in" aria-hidden="true"></span>
+            Iniciar sesión
+          </a>
+
+          <button
+            class="button button--primary button--compact site-nav__cta"
+            type="button"
+            data-pending-action="register"
+          >
+            <span class="icon icon--user-plus" aria-hidden="true"></span>
+            Crear cuenta
+          </button>
+        </div>
       </nav>
     </div>
   </header>
@@ -97,10 +107,14 @@
               <span class="icon icon--download" aria-hidden="true"></span>
               Descargar cliente
             </button>
-            <button class="button button--secondary" type="button" data-pending-action="register">
+            <!-- <button class="button button--secondary" type="button" data-pending-action="register">
               <span class="icon icon--user-plus" aria-hidden="true"></span>
               Crear cuenta
             </button>
+            <a class="button button--secondary" href="login.html">
+              <span class="icon icon--log-in" aria-hidden="true"></span>
+              Iniciar sesión
+            </a> -->
           </div>
 
           <p class="hero__status" id="hero-status" role="status" aria-live="polite" aria-atomic="true"></p>

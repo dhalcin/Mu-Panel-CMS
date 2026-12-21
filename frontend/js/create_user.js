@@ -1,15 +1,37 @@
-const API_URL = "http://10.60.88.207:8000/api/create-account";
+import { SERVER_CONFIG } from "./config.js";
+
+const API_URL = `${SERVER_CONFIG.apiBaseUrl}/create-account`;
+const REDIRECT_DELAY_MS = 2000;
 
 const form = document.querySelector("#register-form");
 const statusEl = document.querySelector("#form-status");
+const submitButton = document.querySelector("#register-submit");
+
+function showSuccessWithLoginLink() {
+  statusEl.className = "register-form__status register-form__status--success";
+  statusEl.replaceChildren();
+
+  const textBefore = document.createTextNode("¡Cuenta creada! ");
+  const loginLink = document.createElement("a");
+  loginLink.className = "register-form__status-link";
+  loginLink.href = SERVER_CONFIG.actions.loginUrl;
+  loginLink.textContent = "Iniciar sesión";
+  const textAfter = document.createTextNode(" (redirigiendo en 2 segundos...)");
+
+  statusEl.append(textBefore, loginLink, textAfter);
+}
 
 form.addEventListener("submit", async (event) => {
   event.preventDefault();
   statusEl.textContent = "Creando cuenta...";
-  statusEl.className = "register-form__status"; // reset de clases
+  statusEl.className = "register-form__status";
 
   const username = form.username.value.trim();
   const password = form.password.value;
+
+  if (submitButton) {
+    submitButton.disabled = true;
+  }
 
   try {
     const response = await fetch(API_URL, {
@@ -21,25 +43,29 @@ form.addEventListener("submit", async (event) => {
     const data = await response.json();
 
     if (!response.ok) {
-      // Manejar errores de FastAPI
       if (Array.isArray(data.detail)) {
-        // Error 422: Pydantic devuelve una lista de validaciones
         const firstError = data.detail[0];
-        statusEl.textContent = `Error en ${firstError.loc[1]}: ${firstError.msg}`;
+        const field = firstError?.loc?.[1] ?? firstError?.loc?.[0] ?? "formulario";
+        statusEl.textContent = `Error en ${field}: ${firstError?.msg ?? "datos inválidos"}`;
       } else {
-        // Error 400: usuario existe
         statusEl.textContent = data.detail || "Error al crear la cuenta.";
       }
       statusEl.classList.add("register-form__status--error");
       return;
     }
 
-    // Éxito
-    statusEl.textContent = "¡Cuenta creada! Ya puedes iniciar sesión en el juego.";
-    statusEl.classList.add("register-form__status--success");
+    showSuccessWithLoginLink();
     form.reset();
-  } catch (error) {
+
+    window.setTimeout(() => {
+      window.location.href = `${SERVER_CONFIG.actions.loginUrl}?registered=1`;
+    }, REDIRECT_DELAY_MS);
+  } catch {
     statusEl.textContent = "No se pudo conectar con el servidor.";
     statusEl.classList.add("register-form__status--error");
+  } finally {
+    if (submitButton) {
+      submitButton.disabled = false;
+    }
   }
 });

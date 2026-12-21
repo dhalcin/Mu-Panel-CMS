@@ -34,10 +34,17 @@
           <li><a class="register-nav__link" href="index.html#personajes">Personajes</a></li>
         </ul>
 
-        <a class="button button--secondary button--compact register-nav__back" href="index.html">
-          <span class="icon icon--arrow-right" aria-hidden="true"></span>
-          Volver al inicio
-        </a>
+        <div class="register-nav__actions">
+          <a class="button button--secondary button--compact" href="login.html">
+            <span class="icon icon--log-in" aria-hidden="true"></span>
+            Iniciar sesión
+          </a>
+
+          <a class="button button--secondary button--compact register-nav__back" href="index.html">
+            <span class="icon icon--arrow-right" aria-hidden="true"></span>
+            Volver al inicio
+          </a>
+        </div>
       </nav>
     </div>
   </header>
@@ -109,7 +116,7 @@
                 >
               </div>
 
-              <button class="button button--primary register-form__submit" type="submit">
+              <button class="button button--primary register-form__submit" id="register-submit" type="submit">
                 <span class="icon icon--user-plus" aria-hidden="true"></span>
                 Crear cuenta
               </button>
@@ -125,7 +132,9 @@
           </div>
 
           <p class="register__footnote">
-            ¿Ya tienes una cuenta? Inicia sesión desde el cliente del juego o regresa a la
+            ¿Ya tienes una cuenta?
+            <a class="register__footnote-link" href="login.html">Iniciar sesión</a>
+            o regresa a la
             <a class="register__footnote-link" href="index.html">página principal</a>.
           </p>
         </div>
