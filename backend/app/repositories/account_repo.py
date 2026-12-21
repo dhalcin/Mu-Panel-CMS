@@ -2,6 +2,7 @@ from sqlalchemy.orm import Session
 from app.models.account import Account
 from app.models.item_storage import ItemStorage
 from datetime import datetime, timezone
+from app.models.character import Character
 import uuid
 
 def create_account_with_vault(
@@ -46,3 +47,9 @@ def create_account_with_vault(
     db.commit()
     db.refresh(account)
     return account
+
+def get_account_by_username(db: Session, username: str):
+    return db.query(Account).filter(Account.LoginName == username).first()
+
+def get_characters_by_account_id(db: Session, account_id):
+    return db.query(Character).filter(Character.AccountId == account_id).all()
