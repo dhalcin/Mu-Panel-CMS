@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Mi cuenta — MU Online 6</title>
+  <meta name="description" content="Panel de cuenta de MU Online 6. Consulta tus personajes, nivel y resets.">
+  <meta name="theme-color" content="#07090d">
+
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/icons/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+
+  <link rel="preload" href="assets/fonts/cinzel-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+
+  <link rel="stylesheet" href="css/account.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <header class="register-header">
+    <div class="container register-header__inner">
+      <a class="register-brand" href="index.html">
+        <img src="assets/images/server-logo.png" alt="MU Online 6" width="449" height="206">
+      </a>
+
+      <nav class="register-nav" aria-label="Navegación principal">
+        <ul class="register-nav__list">
+          <li><a class="register-nav__link" href="index.html#inicio">Inicio</a></li>
+          <li><a class="register-nav__link" href="index.html#ranking">Ranking</a></li>
+          <li><a class="register-nav__link" href="index.html#personajes">Personajes</a></li>
+        </ul>
+
+        <div class="register-nav__actions">
+          <button class="button button--secondary button--compact" id="logout-button" type="button">
+            <span class="icon icon--log-out" aria-hidden="true"></span>
+            Cerrar sesión
+          </button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <section class="account" aria-labelledby="account-welcome">
+      <img
+        class="account__background"
+        src="assets/images/ranking-background.jpg"
+        alt=""
+        width="1280"
+        height="1024"
+        loading="eager"
+        decoding="async"
+      >
+
+      <div class="container account__inner">
+        <div class="account__header">
+          <div class="account__heading">
+            <p class="section-eyebrow">
+              <span class="icon icon--user" aria-hidden="true"></span>
+              Panel de cuenta
+            </p>
+            <h1 class="account__title" id="account-welcome">Bienvenido</h1>
+            <p class="account__subtitle">
+              Revisa el resumen de tu cuenta y el estado actual de tus personajes en MU Online 6.
+            </p>
+          </div>
+
+          <div class="account__actions">
+            <a class="button button--secondary" href="index.html#ranking">
+              <span class="icon icon--trophy" aria-hidden="true"></span>
+              Ver ranking
+            </a>
+          </div>
+        </div>
+
+        <div class="account__summary" aria-label="Resumen de la cuenta">
+          <div class="account__stat">
+            <p class="account__stat-label">Usuario</p>
+            <p class="account__stat-value" id="account-username">—</p>
+          </div>
+
+          <div class="account__stat">
+            <p class="account__stat-label">Total de personajes</p>
+            <p class="account__stat-value" id="account-character-total">0</p>
+          </div>
+        </div>
+
+        <section class="account__panel" aria-labelledby="characters-heading">
+          <header class="account__panel-header">
+            <h2 class="account__panel-title" id="characters-heading">Tus personajes</h2>
+            <span class="account__count-badge" id="account-character-count">Personajes: 0</span>
+          </header>
+
+          <div id="characters-container">
+            <div class="account__empty" id="characters-empty" hidden>
+              <span class="account__empty-icon" aria-hidden="true">
+                <span class="icon icon--swords"></span>
+              </span>
+              <h3 class="account__empty-title">Todavía no tienes personajes</h3>
+              <p class="account__empty-text">
+                Tu cuenta tiene 0 personajes creados. Inicia el cliente de MU Online 6, entra con tu cuenta y forja tu primer héroe.
+              </p>
+            </div>
+
+            <div class="account__characters" id="characters-list" hidden></div>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="js/account.js"></script>
+</body>
+</html>
