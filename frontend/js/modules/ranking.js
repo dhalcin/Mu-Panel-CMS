@@ -143,7 +143,7 @@ export function initRanking() {
     renderMessageRow(tbody, "Consultando clasificación del servidor...");
 
     try {
-      const result = await fetchRankingData(endpoint, {
+      const result = await fetchRankingData(`${endpoint}?limit=100`, {
         timeoutMs: SERVER_CONFIG.ranking.timeoutMs,
       });
 
