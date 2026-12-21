@@ -9,6 +9,7 @@ class Character(Base):
 
     # Columnas principales (basadas en el esquema de OpenMU)
     Id = Column(UUID(as_uuid=True), primary_key=True, index=True)
+    AccountId = Column(UUID(as_uuid=True), ForeignKey("data.Account.Id"))
     Name = Column(String, nullable=False, unique=True)
     Experience = Column(BigInteger, default=0)
     MasterExperience = Column(BigInteger, default=0)
