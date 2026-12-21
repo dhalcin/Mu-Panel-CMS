@@ -6,7 +6,7 @@ from app.services import ranking_service
 from fastapi.middleware.cors import CORSMiddleware
 from app.services import ranking_service
 from fastapi.responses import FileResponse
-from app.api.v1.endpoints import accounts
+from app.api.v1.endpoints import accounts, auth
 
 app = FastAPI()
 
@@ -40,3 +40,4 @@ async def get_top_characters(limit: int = 10, db: Session = Depends(get_db)):
     return ranking_service.get_ranking(db, limit)
 
 app.include_router(accounts.router, prefix="/api", tags=["accounts"])
+app.include_router(auth.router, prefix="/api", tags=["auth"])
