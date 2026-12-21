@@ -21,6 +21,7 @@
   --color-surface-glass: rgb(16 20 28 / 82%);
   --color-focus: #f3d99c;
   --color-error: #e57373;
+  --color-success: #7fd4a0;
 
   --container-width: 75rem;
   --gutter: clamp(1.25rem, 4vw, 2.5rem);

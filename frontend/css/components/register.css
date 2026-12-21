@@ -71,6 +71,12 @@
   transform: scaleX(1);
 }
 
+.register-nav__actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
 .register-nav__back .icon {
   transform: rotate(180deg);
 }
@@ -284,6 +290,26 @@
   display: none;
 }
 
+.register-form__status--error {
+  color: var(--color-error);
+}
+
+.register-form__status--success {
+  color: var(--color-success);
+}
+
+.register-form__status-link {
+  color: var(--color-gold-bright);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  transition: color var(--transition-fast);
+}
+
+.register-form__status-link:hover {
+  color: var(--color-text);
+}
+
 .register__footnote {
   margin-top: 1.15rem;
   color: var(--color-text-muted);
@@ -318,9 +344,21 @@
     width: 5.75rem;
   }
 
+  .register-nav__actions {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 0.45rem;
+  }
+
+  .register-nav__actions .button--compact {
+    padding-inline: 0.72rem;
+    font-size: 0.7rem;
+    white-space: nowrap;
+  }
+
   .register-nav__back {
-    padding-inline: 0.8rem;
-    font-size: 0.72rem;
+    padding-inline: 0.72rem;
+    font-size: 0.7rem;
     white-space: nowrap;
   }
 
@@ -368,7 +406,8 @@
   .register-nav__link,
   .register-nav__link::after,
   .register-form__input,
-  .register__footnote-link {
+  .register__footnote-link,
+  .register-form__status-link {
     transition: none;
   }
 }

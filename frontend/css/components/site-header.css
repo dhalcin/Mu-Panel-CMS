@@ -74,6 +74,12 @@
   gap: 1.75rem;
 }
 
+.site-nav__actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
 .site-nav__list {
   display: flex;
   align-items: center;
@@ -152,6 +158,12 @@
 
   .site-nav__link::after {
     display: none;
+  }
+
+  .site-nav__actions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.65rem;
   }
 
   .site-nav__cta {

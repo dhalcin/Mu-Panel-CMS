@@ -16,6 +16,18 @@
   --icon-source: url("../../assets/icons/user-plus.svg");
 }
 
+.icon--user {
+  --icon-source: url("../../assets/icons/user.svg");
+}
+
+.icon--log-in {
+  --icon-source: url("../../assets/icons/log-in.svg");
+}
+
+.icon--log-out {
+  --icon-source: url("../../assets/icons/log-out.svg");
+}
+
 .icon--menu {
   --icon-source: url("../../assets/icons/menu.svg");
 }
