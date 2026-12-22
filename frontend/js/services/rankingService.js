@@ -3,7 +3,8 @@ import { DEMO_RANKING } from "../data/mockRanking.js";
 const VALID_CLASSES = new Set([
   "Dark Knight",
   "Dark Wizard",
-  "Elf",
+  "Fairy Elf",
+  "Soul Master",
   "Magic Gladiator",
   "Dark Lord",
 ]);
